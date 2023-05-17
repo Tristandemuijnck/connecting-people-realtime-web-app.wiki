@@ -17,4 +17,7 @@
 ## Brainstorm realtime product
 
 ## Planning en taken
+We hebben de taken in het projectboard gesorteerd op prioriteit, taken met de hoogste prioriteit staan bovenaan. Ook geeft deze volgorde een stappenplan aan voor het maken van dit project.
+
+<img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/bfaad420-c1a7-45a0-b40f-216dcad9091b">
 

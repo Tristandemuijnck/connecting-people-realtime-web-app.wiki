@@ -8,3 +8,6 @@ We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We h
 
 ### Versie 2
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/822cf3a6-a194-4ad6-9d7c-475f14989bec">
+
+<img height="400" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/0f038741-3b6d-4b02-87f9-455234a8521f">
+

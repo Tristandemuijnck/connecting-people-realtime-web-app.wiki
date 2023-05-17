@@ -3,11 +3,19 @@ De ontwerpfase van dit project is begonnen met het kijken naar het ontwerp van d
 
 We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We hebben besloten om kaders te gebruiken als achtergrond van de verschillende components. Dit zorgt ervoor dat het geheel er minder rommelig uit ziet. Ook hebben we de kleuren aangepast, naar een iets lichtere versie om een vorm van contrast toe te voegen. 
 
-### Versie 1
+## Versie 1
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/86c4b0b4-2ace-41be-a7db-cfdb3f7ba36c">
 
-### Versie 2
+## Versie 2
+
+**Commentate View**
+
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/822cf3a6-a194-4ad6-9d7c-475f14989bec">
 
 <img height="400" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/0f038741-3b6d-4b02-87f9-455234a8521f">
+
+**Schedule View**
+
+<img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/afd0ba15-b800-4c72-94c4-a9c8925599d7">
+
 

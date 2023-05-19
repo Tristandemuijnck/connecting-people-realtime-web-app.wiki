@@ -13,9 +13,24 @@ Het realtime maken van dit project doen wij met behulp van SocketIO. Dit zorgt e
 
 ## Feedback van vorige sprint
 
+Bij de vorige sprint hebben we een retrospect en feedbackronde gedaan met de opdrachtgevers Tom en Milan. Milan was op dat moment onderweg in de Auto, dus we konden niet zijn volledige focus hebben. Gelukkig was Tom er ook om naar onze producten te kijken en hier en daar feedback te geven. Van de andere leden van deze opdracht hebben we ook feedback opgeschreven zodat we hier ook rekening mee kunnen houden.
+
 ### Tips
 
+Als tips hebben wij wat punten kunnen opschrijven om mee te nemen:
+
+* Light & Dark modus
+* In de Heading moeten de teamnames overeen komen met de playerlists en de score header.
+* Het idee om bij elke gescoorde punt de tijd te noteren was niet zo'n goed plan, maar wat wel interessant is, is om te noteren hoelang het duurde om een punt te maken. Dit levert weer allemaal belangrijke data op.
+* Haal te tijd in de heading weg.
+* Meer contrast tussen de blokjes waar punten/goals/assist/turnovers staan en waar nog een nulletje staat.
+* Hightlight belangijke momenten en nieuwe punten.
+* Meer focus op de dekstop versie en interactie
+
 ### Tops
+
+* Tablet layout zag er goed uit. Spelers aan de zijkanten van het scherm.
+* 
 
 ## Brainstorm realtime product
 

@@ -30,7 +30,7 @@ Als tips hebben wij wat punten kunnen opschrijven om mee te nemen:
 ### Tops
 
 * Tablet layout zag er goed uit. Spelers aan de zijkanten van het scherm.
-* 
+* Nieuw kleurenpallet was ook erg interessant.
 
 ## Brainstorm realtime product
 

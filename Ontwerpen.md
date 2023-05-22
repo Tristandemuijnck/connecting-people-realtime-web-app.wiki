@@ -22,6 +22,11 @@ We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We h
 
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/319ec6b6-6749-4236-8e67-e3738e6fee0a">
 
+**Players view**
+
+<img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/5150bd6f-7a1b-416a-a710-c3876e8f7cd5">
+
+
 
 # LoFi schetsen
 ![Lofi (1)](https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/5b75c793-d81b-475d-b6e8-b380af4797bc)

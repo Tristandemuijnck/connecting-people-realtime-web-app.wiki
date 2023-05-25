@@ -26,6 +26,10 @@ We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We h
 
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/5150bd6f-7a1b-416a-a710-c3876e8f7cd5">
 
+**Scoreboard**
+
+<img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/b6654744-64a4-4a7d-8b6c-282838d0d4b1">
+
 
 
 # LoFi schetsen

@@ -33,6 +33,12 @@ Als tips hebben wij wat punten kunnen opschrijven om mee te nemen:
 * Nieuw kleurenpallet was ook erg interessant.
 
 ## Brainstorm realtime product
+Wij hebben een aantal toepassingen bedacht voor socket.io binnen dit project:
+
+- Score updates, score event.
+- Speler wissels.
+- Visuele effecten bij goal.
+- Speler statistieken updates.
 
 ## Planning en taken
 We hebben de taken in het projectboard gesorteerd op prioriteit, taken met de hoogste prioriteit staan bovenaan. Ook geeft deze volgorde een stappenplan aan voor het maken van dit project. Daarnaast hebben we de taken een deadline gegeven binnen het project board. 

@@ -535,14 +535,192 @@ postJson(postPointUrl, postData).then((data) => {
 ## Component navigation
 
 # Schedule
-De schedule page is verantwoordelijk voor het weergeven van aankomende wedstrijden.
+De schedule page is verantwoordelijk voor het weergeven van aankomende wedstrijden. We hebben hier de volgende html voor gebruikt: 
+
+```html
+<section class="schedule component">
+  <h1 class="schedule-heading">Tournament Schedule</h1>
+
+  <!-- First row games -->
+  <div class="schedule-row">
+    <h2 class="schedule-date">01 WED</h2>
+
+    <!-- Game cards -->
+    <div class="game-cards">
+      <% allGames.games.forEach(game => { %>
+      <!-- Game card -->
+      <%- include('./modules/Schedule/GameCard', { game }) %> <% }) %>
+    </div>
+  </div>
+
+  <!-- Second row games -->
+  <div class="schedule-row">
+    <h2 class="schedule-date">02 THU</h2>
+    <!-- Game cards -->
+    <div class="game-cards">
+      <% allGames.games.forEach(game => { %>
+      <!-- Game card -->
+      <%- include('./modules/Schedule/GameCard', { game }) %> <% }) %>
+    </div>
+  </div>
+</section>
+```
+Op dit moment zijn de games nog niet gesorteerd per datum, omdat dit niet een field is binnen de api om op te filteren. Dit kan in een latere fase van dit project toegevoegd worden. 
+
+De game cards worden met een `forEach` in de "schedule-row" gezet. De cards bevatten informatie over het veld, de game ID, de divisie en de game status. Ook worden de teams weergegeven met hun logo en naam. 
+
+```html
+<div class="game-card">
+    <!-- Top of game card -->
+    <div class="card-top">
+        <div class="card-top-left">
+            <img src="./assets/leeuwen.svg" alt="Team 1 logo" class="team-logo">
+            <p class="team-name"><%- game.team1.name %></p>
+        </div>
+
+        <div class="card-top-center">
+            <p>VS</p>
+        </div>
+
+        <div class="card-top-right">
+            <img src="./assets/goudvissen.svg" alt="Team 2 logo" class="team-logo">
+            <p class="team-name"><%- game.team2.name %></p>
+        </div>
+    </div>
+
+    <!-- Middle of game card -->
+    <div class="card-divider"></div>
+
+
+    <!-- Bottom of game card -->
+    <div class="card-bottom">
+        <div class="card-tags">
+            <p class="tag"><%- game.division %></p>
+            <p class="tag"><%- game.gameId %></p>
+            <p class="tag"><%- game.field %></p>
+            <p class="tag"><%- game.gameStatus %></p>
+        </div>
+
+        <div class="card-buttons">
+            <a class="card-link" href="">
+                <img src="./assets/stats.svg" alt="Stats icon" class="card-btn-svg">
+                Stats
+            </a>
+            <a class="card-link" href="/commentate/<%- game.gameId %>">
+                <img src="./assets/commentate.svg" alt="Commentate icon" class="card-btn-svg">
+                Commentate
+            </a>
+        </div>
+    </div>
+</div>
+```
 
 # Teams
-De teams page laat alle bestaande teams zien. 
+De teams page laat alle bestaande teams zien. We hebben hier de volgende html voor gebruikt:
+
+```html
+<section class="teams component">
+    <div class="teams-header">
+        <h1 class="teams-heading">Teams</h1>
+        <div class="teams-buttons">
+            <div class="filter-buttons">
+                <button class="filter-btn assist">All</button>
+                <button class="filter-btn goal">Mixed</button>
+            </div>
+            <a class="card-link" href="/addteam">+ Add Team</a>
+        </div>
+    </div>
+
+    <div class="team-cards">
+        <% allTeams.teams.forEach(team => { %>
+            <!-- Team card -->
+            <%- include('./modules/Teams/TeamCard', { team }) %>
+        <% }) %>
+    </div>
+</section>
+```
+Ook hier wordt met een `forEach` loop door alle teams gelooped. Binnen de gamecard wordt het team logo, de teamnaam, iso3 en seeding weergegeven.
 
 ## Players
+De players list geeft alle players binnen een team weer. Deze list is dan ook verbonden aan een team ID. Het players component ziet er als volgt uit: 
+
+```html
+<section class="teams component scroll-y">
+    <div class="teams-header">
+        <h1 class="teams-heading">Players</h1>
+        <div class="teams-buttons">
+            <div class="filter-buttons">
+                <button class="filter-btn assist">All</button>
+                <button class="filter-btn goal">Mixed</button>
+            </div>
+            <a class="card-link" href="/addplayer">+ Add Player</a>
+        </div>
+    </div>
+
+    <div class="player-cards">
+        <% teamPlayers.forEach(player => { %>
+            <!-- Player card -->
+            <%- include('./modules/Players/PlayerCard', { player }) %>
+        <% }) %>
+    </div>
+</section>
+```
+Elke player krijgt een eigen card, waar op geklikt kan worden om naar player details te gaan.
 
 ## Player details
+De player details page bevat alle basisinformatie over een specifieke player, samen met enkele feiten over deze speler. Deze page is verbonden met de team page door middel van een player ID. 
+
+```html
+<div class="player-bio">
+    <div class="detail-group">
+        <h4>Name</h4>
+        <p><%- playerData.players[0].name %></p>
+    </div>
+    <div class="detail-group">
+        <h4>Jersey Number</h4>
+        <p><%- playerData.players[0].jerseyNumber %></p>
+    </div>
+    <div class="detail-group">
+        <h4>Gender</h4>
+        <p><%- playerData.players[0].gender %></p>
+    </div>
+    <div class="detail-group">
+        <h4>Height</h4>
+        <p><%- playerData.players[0].height %></p>
+    </div>
+    <div class="detail-group">
+        <h4>Pronounced</h4>
+        <% if (playerData.players[0].pronounced == '' || typeof playerData.players[0].pronounced === "undefined" || playerData.players[0].pronouns === null  ) { %>
+            <p>-</p>
+        <% } else { %>
+            <p><%- playerData.players[0].pronounced %></p>
+        <% } %>
+    </div>
+    <div class="detail-group">
+        <h4>Pronouns</h4>
+        <% if (playerData.players[0].pronouns == '' || typeof playerData.players[0].pronouns === "undefined" || playerData.players[0].pronouns === null ) { %>
+            <p>-</p>
+        <% } else { %>
+            <p><%- playerData.players[0].pronouns %></p>
+        <% } %>
+    </div>
+</div>
+```
+
+```js
+<div class="player-facts">
+    <% if (playerData.players[0].facts.length > 0) { %>
+        <% playerData.players[0].facts.forEach(fact => { %>
+            <div class="fact">
+                <h4><%- fact.question.title %></h4>
+                <p><%- fact.answer %></p>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No facts added yet</p>
+    <% } %>
+</div>
+```
 
 # Forms
 Dit project bevat een aantal formulieren. We hebben vijf functionerende formulieren waar informatie ingevoerd ingevuld en naar de database verstuurd kan worden.

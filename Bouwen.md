@@ -545,11 +545,67 @@ De teams page laat alle bestaande teams zien.
 ## Player details
 
 # Forms
-Dit project bevat een aantal formulieren.
+Dit project bevat een aantal formulieren. We hebben vijf functionerende formulieren waar informatie ingevoerd ingevuld en naar de database verstuurd kan worden.
 
 ## Team
 
+Voor het maken van wedstrijden zijn er teams nodig. In dit formulier is het mogelijk om nieuw team aan te maken. Deze kunnen dan later gekoppeld aan een officiële wedstrijd.
+
+
+De HTML van dit formulier is redelijk standaard. 
+https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/blob/7b72d914ee62c1f0b77d371819a2110b1820435c/views/addteam.ejs#L10C3-L48
+
+De afhandeling gebeurt na het klikken op de `Add team` knop. Dan wordt het formulier server-side afgehandeld met dit stuk code.
+
+Een belangrijk stuk code hier is het aanpassen van de URL. Aangezien wij een eigen API gebruiken kunnen wij ook deze data in de database zetten, maar dan moet wel de goede endpoint aangesproken worden. De endpoint om nieuwe teams toe te voegen is `/teams`.
+
+```Javascript
+/* ------------------------------ Add team form ----------------------------- */
+server.post("/teamform", async (req, res) => {
+	const postTeamURL = apiUrl + "/teams";
+	req.body.seeding = Number(req.body.seeding);
+	console.log(req.body);
+
+	postJson(postTeamURL, req.body).then((data) => {
+		let newTeam = req.body;
+
+		if (data.succes) {
+			res.redirect("/?memberPosted=true");
+		} else {
+			const errormessage = `${data.message}: Mogelijk komt dit door de slug die al bestaat.`;
+			const newteam = {
+				error: errormessage,
+				values: newTeam
+			};
+		}
+	});
+	res.redirect("/");
+});
+```
+
 ## Player
+
+Het formulier van een nieuwe speler toevoegen gaat iets anders. Hier is de mogelijk om een speler gelijk aan een team te koppelen. De HTML blijft voornamelijk hetzelfde, los van de veldnamen. Het enige interessante in dit formulier is, is dat we API data hebben gerendered naar deze pagina om alle teams in het formulier weer te kunnen geven.
+
+```Html
+ <div class="form-group">
+    <label for="team">Team *</label>
+    <select name="team">
+        <option disabled selected>--- Select ---</option>
+
+        <!-- If statement to check whether teams exist -->
+        <!-- For each loop to through each team -->
+        <!-- new <option> for each team -->
+        <!-- Else -> no team available? Create new team -->
+        
+        <% allTeams.teams.forEach(team => { %>
+        <option value="<%- team.id %>"><%- team.name %></option>
+        <% }) %>
+    </select>
+</div>
+```
+
+Door de `forEach` kunnen we een speler makkelijk aan een team toevoegen. 
 
 ## Player fact
 

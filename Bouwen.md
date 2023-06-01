@@ -49,8 +49,6 @@ Uiteindelijk hebben we een simpel ontwerp gemaakt voor het weergeven van ons kle
 
 Link naar styleguide - https://ultitv-realtime-webapp.adaptable.app/styleguide
 
-
-
 ![](@attachment/Clipboard_2023-06-01-21-24-39.png)
 
 # Sidemenu navigation

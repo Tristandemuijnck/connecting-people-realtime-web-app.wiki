@@ -17,3 +17,14 @@ Naast een leuke sportdag hebben we tijdens het testen natuurlijk resultaat en ve
 
 
 ## Review met Milan van UltiTV
+
+Woensdag 31 mei was de oplevering van onze website en met iedereen die aan dit project heeft gezeten hebben we mooie websites geleverd. Helaas was Tom S. er niet bij dus hadden we feedback uit gebruiker's perspectief kunnen ontvangen. Toch heeft Milan er nuttige feedback kunen geven waar we zeker iets aan hebben voor volgend jaar!
+
+Nog even de feedback van vorige sprint hieronder:
+
+*
+*
+
+Deze sprint hebben we gewerkt aan de volgende punten:
+*
+*

@@ -10,3 +10,5 @@ Foto van Koop die de website gebruikt om scores in te vullen a.d.h.v. van een po
 
 
 Naast een leuke sportdag hebben we tijdens het testen natuurlijk resultaat en verbeterpunten gezien in onze website.
+
+* Scores sneller invullen met plusjes en minnetjes.

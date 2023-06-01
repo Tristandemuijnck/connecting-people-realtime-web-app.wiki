@@ -78,14 +78,17 @@ De volgende onderdelen zijn aangepast/toegevoegd op de commentate view page.
 ## Component navigation
 
 # Schedule
+De schedule page is verantwoordelijk voor het weergeven van aankomende wedstrijden.
 
 # Teams
+De teams page laat alle bestaande teams zien. 
 
 ## Players
 
 ## Player details
 
 # Forms
+Dit project bevat een aantal formulieren.
 
 ## Team
 

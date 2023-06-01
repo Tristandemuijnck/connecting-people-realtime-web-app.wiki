@@ -168,14 +168,343 @@ Vervolgens maken we gebruik van een `forEach` loop om door de gemaakt array van 
 	</button>
 ```
 ## Player statistics
+De player statistics staan in een aparte module genaamd 'Actions'. Dit houdt de code overzichtelijk en makkelijk aan te passen. We kunnen het player object en de benodigde statistieken data meegeven met de volgende line code:
+
+```javascript
+<%- include('./Actions', { player: player, gameStats }) %>
+```
+Binnen Actions maken we voor elke statistiek een variabele aan.
+
+* Goals - Het ophalen van het totaal aantal goals per speler in een wedstrijd wordt gedaan met de `filter` functie. Vervolgens gebruik ik `.length` om het aantal elementen binnen de array bij elkaar op te tellen, om zo tot een totaal aantal goals te komen.
+* Assists - Dit zelfde principe passen we toe voor het berekenen van het aantal assists.
+
+```javascript
+let goal = gameStats.stats[0].point.filter(pt => pt.scoredBy.id === player.id).length ?? 0
+let assist = gameStats.stats[0].point.filter(pt => pt.assistBy.id === player.id).length ?? 0
+```
+
+Het berekenen van blocks en turnovers is iets complexer, omdat dit velden betreft die uit meerdere waardes kunnen bestaan.
+
+We gebruiken de `reduce` functie om de waardes binnen de array bij elkaar op te tellen. De waarde is afhankelijk van het feit dat er een block heeft plaatsgevonden. Als er een block heeft plaatsgevonden wordt er gekeken naar hoeveel blocks er zijn gedaan. Dit wordt gedaan met behulp van de `filter` functie in combinatie met de `.length` functie, net zoals dat wordt gedaan bij de goals en assists. Voor turnovers geldt hetzelfde principe, `reduce` om op te tellen en `filter` om het aantal te vinden om op te tellen.
+
+```javascript
+let block = gameStats.stats[0].point.reduce((count, pt) => {
+    return (pt.blockPlayers ? count = count + pt.blockPlayers.filter(bp => bp.id === player.id).length : count = 0)
+}, 0)
+
+let turnover = gameStats.stats[0].point.reduce((count, pt) => {
+    return (pt.turnoverPlayers ? count = count + pt.turnoverPlayers.filter(tp => tp.id === player.id).length : count = 0)
+}, 0)
+```
+
+Nu alle variabele een juiste waarde hebben gekregen kunnen we beginnen met het printen van deze statistieken. We maken een array aan van 'actions'. Hierin staan de 4 verschillende variabelen.
+
+```javascript
+const actions = ["goal", "assist", "block", "turnover"] 
+```
+
+Deze waardes binnen de array gebruiken we vervolgens in een `forEach` loop. Reden voor de array is het efficient maken van de `forEach` loop. Het is de bedoeling dat statistieken die een waarde hebben van 0, doorzichtig worden. Dit bereiken we met het gebruiken van een if statement om te checken of het getal hoger is dan 0. Ook maken we gebruik van de `eval` functie. Deze zorgt ervoor dat we strings om kunnen zetten naar bruikbare variabele. Dit zorgt ervoor dat we maar 1 if statement hoeven te schrijven i.p.v. 1 voor elke statistiek.
+
+```javascript
+actions.forEach(action => {
+    if (eval(action) > 0) { %>
+        <p class="action <%- action %>"><%- eval(action) %></p>
+    <% } else { %>
+        <p class="action <%- action %> reduced-opacity"><%- eval(action) %></p>
+    <% }
+})
+```
 
 ## Player legend
+De player legend wordt gebruikt om context te geven voor de kleuren die gebruikt worden binnen de player statistieken. De legend heeft de volgende html structuur: 
+
+```html
+<section class="legend component">
+    <div class="legend-items">
+        <div class="legend-item goal">Goals</div>
+        <div class="legend-item assist">Assists</div>
+        <div class="legend-item block">Blocks</div>
+        <div class="legend-item turnover">Turnovers</div>
+    </div>
+</section>
+```
 
 ## Player facts
+Een commentator kan tijdens de wedstrijd feiten vertellen over de verschillende spelers. Hier is een aparte modal voor gemaakt, zodat een commentator op elk moment een speler kan aanklikken en snel feiten kan zien over deze speler. 
+
+Deze modal is gemaakt met behulp van de `dialog` tag in html. Deze zorgt ervoor dat we op een simpele manier een modal kunnen maken. Het modal component wordt in de `forEach` loop van de player card geplaatst en het player object wordt meegestuurd met het component.
+
+```javascript
+<%- include('./FactsModal', { player }) %>
+```
+
+Binnen deze dialog gebruiken we een `if` statement om te checken of er facts beschikbaar zijn voor een speler. Als dit niet het geval is komt de tekst 'No facts available' tevoorschijn. Als er wel facts beschikbaar zijn wordt er met een `forEach` loop door de verschillende facts gelooped. In de facts card wordt dan de vraag en het antwoord weergegeven.
+
+```javascript
+<div class="dialog-content">
+    <% if (player.facts.length > 0){ %>
+        <% player.facts.forEach(fact => { %>
+            <div class="fact-group">
+                <div class="fact-title">
+                    <p><%- fact.question.title %></p>
+                </div>
+                <div class="fact-answer">
+                    <p><%- fact.answer %></p>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="fact-group">
+            <div class="fact-title">
+                <p>No facts available</p>
+            </div>
+        </div>
+    <% } %>
+</div>
+```
 
 ## Scoreboard
+Het scoreboard component is verantwoordelijk voor het weergeven van score informatie tijdens een goal. We zijn begonnen met het maken van een legenda voor het scoreboard. Deze geeft de verschillende classes van een goal weer. 
+
+```html
+<div class="sb-legend">
+        <button type="button" class="info-button" id="sb-legend-btn">i</button>
+        <div class="sb-legend-content">
+            <div class="sb-legend-item">
+                <img src="/assets/hold.svg" alt="Hold icon">
+                <p>Hold</p>
+            </div>
+
+            <div class="sb-legend-item">
+                <img src="/assets/broken.svg" alt="Broken icon">
+                <p>Broken</p>
+            </div>
+
+            <div class="sb-legend-item">
+                <img src="/assets/conceded.svg" alt="Conceded icon">
+                <p>Conceded</p>
+            </div>
+
+            <div class="sb-legend-item">
+                <img src="/assets/break.svg" alt="Break icon">
+                <p>Break</p>
+            </div>
+        </div>
+    </div>
+```
+
+Vervolgens zijn we aan de slag gegaan met het maken van de html voor de aparte rows die worden weergegeven per goal. Hier wordt de naam weergegeven van de speler die heeft gescoord, de stand op dat moment en de class van de goal met bijbehorend icon.
+
+```javascript
+<div class="scoreboard-item">
+    <div class="scoreboard-team">
+        <p><%- scorePoint.scoredBy.name %></p>
+    </div>
+
+    <div class="point">
+        <p><span><%- scorePoint.team1Score %></span>-<span><%- scorePoint.team2Score %></span></p>
+    </div>
+
+    <div class="sb-class-icon">
+        <img src="/assets/<%- teamOneClass %>.svg" alt="<%- teamOneClass %> icon">
+    </div>
+</div>
+```
+
+Deze rows worden weergegeven met behulp van een `forEach` loop door de array met alle gescoorde punten. 
+
+```javascript
+<% gameStats.stats[0].point.forEach(scorePoint => { %>
+```
+
+We maken gebruik van een `switch` statement om de juist class per goal te bepalen. Beide teams hebben een eigen `switch`, omdat de class per goal ligt aan het feit of een team op offence of defence is gestart. 
+
+```javascript
+// Switch for Team 1 class
+<% switch (scorePoint.team1Class) {
+    case "hold":
+        teamOneClass = "hold"
+        break;
+
+    case "broken":
+        teamOneClass = "broken"
+        break;
+
+    case "conceded":
+        teamOneClass = "conceded"
+        break;
+
+    case "break":
+        teamOneClass = "break"
+        break;
+
+    default:
+        break;
+} %>
+```
+
+### Empty state
+Er staat niet altijd een item op het scoreboard. Dit is bijvoorbeeld het geval als een game net is begonnen en er nog niet is gescoord. Dit hebben we opgelost met een empty state. Hier geven we het volgende bericht weer: 
+
+```html
+<!-- No goal scored yet -->
+<p class="scoreboard-item no-content">Game has not started yet.<br> Points will be displayed here</p>
+```
 
 ## Score point input
+Tijdens een wedstrijd moet er een mogelijkheid zijn om een goal in te voeren. Hier hebben wij het volgende formulier voor gemaakt: 
+
+```javascript
+<form class="add-point-form" action="/addpoint" method="post" name="addPointForm" id="addPointForm">
+    <div class="form-content">
+        <div class="form-group">
+            <label for="startedOnOffence">Team on offence</label>
+            <select name="startedOnOffence" id="startedOnOffence" required>
+                <option disabled selected>--- Select ---</option>
+                <option value="<%- gameData.games[0].team1.id %>"><%- gameData.games[0].team1.name %></option>
+                <option value="<%- gameData.games[0].team2.id %>"><%- gameData.games[0].team2.name %></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="startedOnDefence">Team on defence</label>
+            <select name="startedOnDefence" id="startedOnDefence" required>
+                <option disabled selected>--- Select ---</option>
+                <option value="<%- gameData.games[0].team1.id %>"><%- gameData.games[0].team1.name %></option>
+                <option value="<%- gameData.games[0].team2.id %>"><%- gameData.games[0].team2.name %></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="team1Score">Team 1 score</label>
+            <input type="number" name="team1Score" id="team1Score" required min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="team2Score">Team 2 score</label>
+            <input type="number" name="team2Score" id="team2Score" required min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="scored">Team scored</label>
+            <select name="scored" id="scored" required>
+                <option disabled selected>--- Select ---</option>
+                <option value="<%- gameData.games[0].team1.id %>"><%- gameData.games[0].team1.name %></option>
+                <option value="<%- gameData.games[0].team2.id %>"><%- gameData.games[0].team2.name %></option>
+            </select>
+        </div>
+    </div>
+    <input class="form-submit point-submit" type="submit" value="Add Point" id="form-submit-btn">
+</form>
+```
+
+Binnen deze form zijn een aantal velden die javascript nodig hebben om data weer te geven. De "Scored by" & "Assist by" `select` heeft bijvoorbeeld de namen nodig van alle spelers in team 1 en team 2. Dit hebben wij gefiltered uit de api data met behulp van de `filter` functie. 
+
+```javascript
+<% const players = playerData.players.filter(player => player.team.name === gameData.games[0].team1.name || player.team.name === gameData.games[0].team2.name) %>
+```
+Vervolgens hebben we met een `forEach` loop een `select` input gemaakt om door de players array heen te loopen.
+
+```html
+<select name="scoredBy" id="scoredBy" required>
+    <option disabled selected>--- Select ---</option>
+    <% players.forEach(player => { %>
+        <option value="<%- player.id %>"><%- player.name %></option>
+    <% }) %>
+</select>
+```
+
+Naast de zichtbare input fields zijn er een aantal `hidden` input fields met benodigde informatie voor een succesvolle `POST` naar de api.
+
+```html
+<input type="text" name="gameId" id="gameId" value="<%- gameData.games[0].gameId %>" hidden>
+<input type="text" name="team1Id" id="team1Id" value="<%- gameData.games[0].team1.id %>" hidden>
+<input type="text" name="team2Id" id="team2Id" value="<%- gameData.games[0].team2.id %>" hidden>
+<input type="text" name="team1Class" id="team1Class" value="" hidden>
+<input type="text" name="team2Class" id="team2Class" value="" hidden>
+<input type="text" name="team1OorD" id="team1OorD" value="" hidden>
+<input type="text" name="team2OorD" id="team2OorD" value="" hidden>
+<input type="text" name="stat" id="stat" value="<%- gameStats.stats[0].id %>" hidden>
+```
+
+### Server side add point POST
+De server side van deze POST ziet er als volgt uit:
+
+```js
+server.post("/addpoint", async (req, res) => {
+```
+Dit zorgt ervoor dat er wordt geluister naar de post method van het formulier. De inhoud van het formulier is vervolgens beschikbaar onder het `req.body` object.
+
+Voor het succesvol posten van de data naar de api is het van belang dat de data voldoet aan de correcte types. Een aantal fields zijn numbers/int. Deze kunnen we converten van string naar numbers/int met `Number(req.body.team1Score)`. 
+
+Daarnaast zijn er nog een aantal lege fields die moeten worden ingevuld. Hier hebben wij een aantal `if` statements voor geschreven. Hier volgen een aantal voorbeelden van deze statements:
+
+```js
+// Team 1 Start offence && goal
+if (req.body.startedOnOffence === req.body.team1Id && req.body.scored === req.body.team1Id){
+  req.body.team1Class = "hold"
+}
+
+// Team 1 Start offence && goal against
+if (req.body.startedOnOffence === req.body.team1Id && req.body.scored === req.body.team2Id){
+  req.body.team1Class = "break"
+}
+
+// Check for start on offence or defence
+if (req.body.startedOnOffence === req.body.team1Id){
+  req.body.team1OorD = "O"
+  req.body.team2OorD = "D"
+} else {
+  req.body.team1OorD = "D"
+  req.body.team2OorD = "O"
+}
+```
+
+Nu we de juiste data hebben kunnen we een `postData` object maken met alle data.
+
+```js
+const postData = {
+  "startedOnOffence": req.body.startedOnOffence,
+  "startedOnDefence": req.body.startedOnDefence,
+  "scored": req.body.scored,
+  "team1Score": req.body.team1Score,
+  "team2Score": req.body.team2Score,
+  "scoredBy": req.body.scoredBy,
+  "assistBy": req.body.assistBy,
+  "team1Class": req.body.team1Class,
+  "team2Class": req.body.team2Class,
+  "team1OorD": req.body.team1OorD,
+  "team2OorD": req.body.team2OorD,
+  "stat": req.body.stat
+}
+```
+
+Vervolgens kunnen we deze data posten naar de api.
+
+```js
+postJson(postPointUrl, postData).then((data) => {
+  let newPoint = postData
+
+  if (data.status == 200) {
+    res.redirect("/commentate/" + req.body.gameId)
+    console.log("Status 200: Done!")
+  } else if (data.status == 400) {
+    const errormessage = `${data.message}`
+    const newPointMsg = {
+      error: errormessage,
+      values: newPoint
+    }
+    console.error("Status 400:" + errormessage)
+  } else if (data.status == 500) {
+    const errormessage = `${data.message}`
+    const newPointMsg = {
+      error: errormessage,
+      values: newPoint
+    }
+    console.error("Status 500:" + errormessage)
+  }
+})
+```
 
 ## Component navigation
 

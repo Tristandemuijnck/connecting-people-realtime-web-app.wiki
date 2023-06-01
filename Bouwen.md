@@ -58,8 +58,8 @@ Natuurlijk is het handig om een navigatie menu te hebben in je website. Voor dez
 Om dit probleem op te lossen is er een ontwerp gemaakt voor een dicht- en opengeklapt navigatie menu. Hierbij hebben we gebruik gemaakt van icoontjes om in een dichtgeklapt menu nog steeds de navigatie opties te kunnen visualiseren.
 
 Voor de icoontjes hebben we svg's gebruikt. 
-<img width="300" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/0f038741-3b6d-4b02-87f9-455234a8521f">
 
+<img width="300" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/0f038741-3b6d-4b02-87f9-455234a8521f">
 
 Snelkoppeling naar de destbetreffende schets: 
 https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/wiki/Ontwerpen/_edit#navigatie-menu

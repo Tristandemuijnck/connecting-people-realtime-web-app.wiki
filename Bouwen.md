@@ -825,3 +825,179 @@ Door de `forEach` kunnen we een speler makkelijk aan een team toevoegen.
 ## Player fact
 
 ## Question
+
+# Socket IO
+Binnen dit project hebben wij gebruik gemaakt van SocketIO om een realtime webapp te maken voor UltiTV. We zijn begonnen met het opzetten van een verbinding. 
+
+```js
+const http = createServer(server)
+const io = new Server(http, {
+	connectionStateRecovery: {
+		maxDisconnectionDuration: 2 * 60 * 1000, // 2 minutes
+		skipMiddlewares: true,
+	},
+})
+```
+
+Vervolgens hebben we een aantal events geschreven, zoals een connect, nieuwe goal of disconnect.
+
+```js
+io.on('connection', (socket) => {
+	console.log('a user connected')
+
+	socket.on('score update', (score) => {
+		io.emit('score update', score)
+	})
+
+	socket.on('scoreboard update', (scoreboard) => {
+		io.emit('scoreboard update', scoreboard)
+	})
+
+	socket.on('disconnect', () => {
+		console.log('user disconnected')
+	})
+})
+```
+
+Bovenstaande code is alle benodigde server-side code voor socketIO binnen dit project. Nu rest ons alleen de client-side.
+
+We beginnen met een connectie met socketIO. Waarna we kunnen beginnen met aparte usecases voor socketIO binnen dit project.
+
+```js
+const socket = io({
+    reconnectionAttempts: 2,
+})
+```
+
+## Score update
+Het score input formulier is verbonden met socketIO, zodat alle verbonden clients een score update ontvangen op het moment dat er wordt gescoord. 
+
+De database achter deze webapp heeft enige vertraging wat betreft het weergeven van nieuwe data. Dit hebben wij opgelost door een `eventListener` op het formulier toe te passen. Hier hebben wij een `preventDefault()` op gezet om ervoor te zorgen dat de pagina niet wordt gerefreshed. (Dit zorgt ervoor dat de connectie met SocketIO verloren gaat.)
+
+Om ervoor te zorgen dat wij toch de nieuwe score weer kunnen geven gebruiken wij de volgende `emit`: 
+
+```js
+// Emit score update
+socket.emit("score update", socketData)
+
+// Score update functie
+socket.on("score update", (score) => {
+    const scoreField1 = document.getElementById("scoredPointTeam1")
+    const scoreField2 = document.getElementById("scoredPointTeam2")
+    scoreField1.innerHTML = score.team1Score
+    scoreField2.innerHTML = score.team2Score
+})
+```
+Hiermee veranderen wij de text binnen de html naar de nieuwe waardes. 
+
+Naast de score moet ook het scoreboard met aparte info per goal bijgewerkt worden. 
+
+```js
+// Emit scoreboard update
+socket.emit("scoreboard update", scoreboardData)
+
+// Scoreboard update functie
+socket.on("scoreboard update", (scoreboard) => {
+    scoreboardElement.insertAdjacentHTML("beforeend", scoreboard)
+})
+```
+
+Het invullen van data in een apart scoreboardElement(Goal) doen we met een aantal if statements. Deze zorgen ervoor dat we de juiste class en bijbehorende icons kunnen weergeven.
+
+```js
+// Team 1 Start offence && goal
+if (startedOnOffence === team1Id && teamScored === team1Id){
+  team1Class = "hold"
+}
+
+// Team 1 Start offence && goal against
+if (startedOnOffence === team1Id && teamScored === team2Id){
+  team1Class = "break"
+}
+```
+
+Vervolgens checken we wie er heeft gescoord om er voor te zorgen dat de naam aan de juiste kant van het scoreboardElement komt te staan. Hier komen aan het einde van de if statement bovenstaande `emit` functies terug
+
+```js
+if(teamScored == team1Id){
+    team1Score++
+
+    let socketData = {
+        team1Score: team1Score,
+        team2Score: team2Score
+    }
+
+    let scoreboardData = `
+        <div class='scoreboard-item'>
+            <div class='scoreboard-team'>
+                <p>${scoredByName}</p>
+            </div>
+            <div class="point">
+                <p><span>${team1Score}</span>-<span>${team2Score}</span></p>
+            </div>
+            <div class="sb-class-icon">
+                <img src="/assets/${team1Class}.svg" alt="${team1Class} icon">
+            </div>
+        </div>
+    `
+
+    // Emit score update
+    socket.emit("score update", socketData)
+
+    // Emit scoreboard update
+    socket.emit("scoreboard update", scoreboardData)
+}
+```
+
+Nu alle data juist wordt weergegeven op de client-side kunnen we de data uit het formulier versturen naar de server-side. Dit doen wij met een `fetch`. We maken gebruik van een `FormData` object om alle data mee te sturen met de `fetch`.
+
+```js
+const formData = new FormData(form)
+const searchParams = new URLSearchParams(formData)
+
+// Form submit
+fetch(form.action, {
+    method: form.method,
+    body: searchParams
+})
+```
+
+## SocketIO Connection
+Naast webapp specifieke functionaliteiten hebben we ook een aantal connection listeners toegepast binnen socketIO.
+
+### Error
+Als de verbinding met SocketIO verloren gaat wordt het volgende stuk code uitgevoerd. We zorgen ervoor dat het formulier niet meer kan worden verstuurd door de button uit te schakelen en de value te veranderen naar "Connection lost".
+
+```js
+socket.io.on("error", (error) => {
+  submitBtn.setAttribute("disabled", "")
+  submitBtn.value = "Connection lost"
+  submitBtn.classList.add("form-disabled")
+})
+```
+
+### Reconnect
+SocketIO heeft als backup Long-polling. Dit houdt in dat er elke x seconden een request wordt gestuurd om te kijken of er weer verbinding is met de SocketIO server. Als dit succesvol is wordt de volgende code uitgevoerd.
+
+```js
+socket.io.on("reconnect", (attempt) => {
+    submitBtn.removeAttribute("disabled")
+    submitBtn.value = "Add point"
+    submitBtn.classList.remove("form-disabled")
+    reconnectBtn.classList.add("hide")
+    console.log("Reconnected!")
+})
+```
+Het formulier kan weer verstuurd worden en de text verandert weer terug naar "Add Point".
+
+Als het reconnecten niet lukt wordt de volgende code uitgevoerd.
+
+```js
+socket.io.on("reconnect_failed", () => {
+    console.log("Reconnect failed!")
+    form.classList.toggle("hide")
+    reconnectBtn.classList.remove("hide")
+})
+```
+
+Het formulier verdwijnt en er komt een reconnect button tevoorschijn.

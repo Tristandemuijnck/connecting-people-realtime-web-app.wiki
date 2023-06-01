@@ -97,7 +97,76 @@ Vervolgens maken we in css gebruik van een animatie om de tekst oneindig te late
 ## Gamescore & Team info
 
 ## Player list
+De player list is onderverdeeld in 2 delen. De players van team 1 en de players van team 2. Elke player krijgt een eigen card, of in dit geval een 'row', met daarin het rugnummer, de naam en de statistieken van de player tijdens de wedstrijd. 
 
+Tijdens het maken van de player list zijn we er achter gekomen dat het handig is om beide teams van elkaar gescheiden te houden. Dit zorgt ervoor dat het schuiven binnen de layout makkelijker wordt. We hebben hier de volgende modules voor gebruikt:
+* TeamOne - Alle spelers uit team 1
+* TeamTwo - Alle spelers uit team 2
+* Actions - Statistieken van een speler tijdens een wedstrijd
+
+Het plaatsen van een module binnen de pagina gaat als volgt:
+```javascript
+// Team one
+<%- include('./modules/Commentate/Players/TeamOne', {gameData, playerData}) %>
+```
+De data binnen de player list modules komt uit de ultitv api. Deze data kan met de volgende code worden opgehaald:
+```javascript
+// Api url
+const apiUrl = "https://ultitv-api.netlify.app/api/v2"
+
+// Api call function
+async function dataFetch(url) {
+    const data = await fetch(url)
+        .then((response) => response.json())
+        .catch((error) => error)
+    return data
+}
+```
+Deze data kan vervolgens meegestuurd worden naar de juiste page met behulp van een route.
+
+```javascript
+server.get("/commentate", async (req, res) => {
+    const gameData = await dataFetch(`${apiUrl}/games?id=111`)
+    const playerData = await dataFetch(`${apiUrl}/players?orderBy=jerseyNumber&direction=ASC&first=100`)
+    const gameStats = await dataFetch(`${apiUrl}/stats?id=111`)
+
+    const allTeams = await dataFetch(`${apiUrl}/teams`)
+    const questionData = await dataFetch(`${apiUrl}/questions?type=Player`)
+
+    res.render("commentate", {
+		gameData,
+		playerData,
+		gameStats,
+		allTeams,
+		questionData
+    })
+})
+```
+Met deze data kunnen we nu per speler het rugnummer, de naam en de statistieken weergeven.
+
+Als eerst maken we gebruik van de `filter` functie binnen javascript. Deze functie zorgt ervoor dat we een nieuwe array kunnen maken met de data die we willen hebben. In het geval van de team 1 players list zijn dit alle spelers die bij team 1 horen.
+
+```javascript
+// Get all players from team 1
+<% const team1Players = playerData.players.filter(player => player.team.name === gameData.games[0].team1.name) %>
+```
+
+Vervolgens maken we gebruik van een `forEach` loop om door de gemaakt array van team 1 players te loopen. 
+```javascript
+<% team1Players.forEach(player => { %>
+	<!-- Player row -->
+	<button class="player-card">
+		<div class="card-left">
+			<p class="player-number"><%- player.jerseyNumber %></p>
+			<p class="player-name"><%- player.name %></p>
+		</div>
+		<div class="card-right">
+			<div class="actions">
+				<%- include('./Actions', { player: player, gameStats }) %>
+			</div>
+		</div>
+	</button>
+```
 ## Player statistics
 
 ## Player legend

@@ -3,8 +3,10 @@
 De afgelopen sprints hebben we gewerkt met sockets en deze kunnen niet zomaar gehost worden. Cyclic was deze sprint geen optie mocht je dus Socket.IO/Websockets gaan gebruiken in je project. Hiervoor hebben we een alternatief aangeboden gekregen die dit wel kon! Met Railway of Adaptable is het mogelijk om sockets te gebruiken. 
 
 ## Hosten via Railway
+De eerste optie was hosten via Railway. We kwamen er echter al gauw achter dat dit niet ging lukken, omdat er wordt gewerkt met x aantal uren host tijd. Aangezien dit project online moet blijven was dit geen optie voor ons.
 
 ## Dan maar hosten via Adaptable
+Het hosten met Adaptable ging niet meteen goed, omdat Adaptable gebruik maakt van NodeJS 16. Ons project is gemaakt met NodeJS 19 en een belangrijk onderdeel is de fetch package. Deze is niet ingebouwd in versie 16 van NodeJS, waardoor het builden niet goed ging. Dit hebben wij opgelost door node-fetch te importeren. Vervolgens is het builden gelukt en is het hosten succesvol.
 
 # Feature branches
 

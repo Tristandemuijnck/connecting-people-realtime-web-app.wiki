@@ -4,8 +4,7 @@
 
 Dinsdag 30 mei was FDND Sportdag, hier gingen wij leren om Ultimate Frisbee te spelen. Daarbij was het ook de beste manier om onze website te testen. Voor het testen waren er een paar belangrijke dingen nodig. Een realtime functionaliteit en natuurlijk het dashboard om alle interessante informatie te kunnen verslaggeven. Zelf hebben waren we niet bezig met verslaggeven, maar wel met het testen van punten scoren op de website. Met behulp van Socket.io hebben we dit een beetje kunnen enhancen en zo ervoor gezorgd dat scorer en verslaggever realtime met elkaar kunnen focussen op de wedstrijd.
 
-
-Foto van Koop die de website gebruikt om scores in te vullen a.d.h.v. van een potje Ultimate 3 tegen 3!
+<img src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/a5d50be1-b5ab-49bc-ab3e-e5c3ed1aafa8" height="600">
 
 
 
@@ -22,8 +21,15 @@ Woensdag 31 mei was de oplevering van onze website en met iedereen die aan dit p
 
 Nog even de feedback van vorige sprint hieronder:
 
-*
-*
+- Scaling cards based on size.
+- Lowercase o/d
+- Score taking up too much space
+- Players names bigger
+- Chance to show first or last name bigger
+- Customization
+- Dont fill boxes in
+- Bold digits
+- Commentary source logo
 
 Deze sprint hebben we gewerkt aan de volgende punten:
 *

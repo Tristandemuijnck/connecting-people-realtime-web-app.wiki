@@ -122,6 +122,45 @@ Vervolgens maken we in css gebruik van een animatie om de tekst oneindig te late
 
 ## Gamescore & Team info
 
+Het design van de weergave van de score is veranderd met het nieuwe ontwerp. In de Gamescore komt ook data uit de API. De scores van beide teams, de teamnamen en uiteindelijk ook de teamlogo's.
+
+```html
+<div class="wrapper">
+<!-- Display Flex & Row & space between-->
+	<div class="logo">
+		<img src="/assets/leeuwen.svg">
+		<span class="team-name"><%- gameData.games[0].team1.name %></span>
+	</div>
+	<div class="score">
+		<% let team1Score %>
+		<% let team2Score %>
+
+		<!-- Check if points array has content -->
+		<% if (gameStats.stats[0].point.length > 0) { %>
+		<!-- Get last index of stats point array -->
+		<%  let lastPointIndex = gameStats.stats[0].point.length - 1
+			team1Score = gameStats.stats[0].point[lastPointIndex].team1Score ?? 0
+			team2Score = gameStats.stats[0].point[lastPointIndex].team2Score ?? 0
+		} else {
+			team1Score = 0
+			team2Score = 0
+		} %>
+
+		<span class="scored-point" id="scoredPointTeam1"><%- team1Score %></span>
+		<span>-</span>
+		<span class="scored-point" id="scoredPointTeam2"><%- team2Score %></span>
+	</div>
+	<div class="logo">
+		<img src="/assets/goudvissen.svg">
+		<span class="team-name"><%- gameData.games[0].team2.name %></span>
+	</div>
+</div>
+```
+
+De data van de scores en teamnamen is afkomstig van `/stat` endpoint uit de database. Hier wordt eerst gekeken met een `if-statement` of er punten bestaan. Daarna wordt het laatste punt gepakt en weergegeven op de website.
+
+De Gamescore heeft ook een leuke real-time functionaliteit met Socket.io Beschreven 
+
 ## Player list
 De player list is onderverdeeld in 2 delen. De players van team 1 en de players van team 2. Elke player krijgt een eigen card, of in dit geval een 'row', met daarin het rugnummer, de naam en de statistieken van de player tijdens de wedstrijd. 
 

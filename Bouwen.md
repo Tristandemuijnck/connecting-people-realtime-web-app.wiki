@@ -822,9 +822,62 @@ Het formulier van een nieuwe speler toevoegen gaat iets anders. Hier is de mogel
 
 Door de `forEach` kunnen we een speler makkelijk aan een team toevoegen. 
 
+## Player
+
+Het formulier van een nieuwe speler toevoegen gaat iets anders. Hier is de mogelijk om een speler gelijk aan een team te koppelen. De HTML blijft voornamelijk hetzelfde, los van de veldnamen. Het enige interessante in dit formulier is, is dat we API data hebben gerendered naar deze pagina om alle teams in het formulier weer te kunnen geven.
+
+```Html
+ <div class="form-group">
+    <label for="team">Team *</label>
+    <select name="team">
+        <option disabled selected>--- Select ---</option>
+
+        <!-- If statement to check whether teams exist -->
+        <!-- For each loop to through each team -->
+        <!-- new <option> for each team -->
+        <!-- Else -> no team available? Create new team -->
+        
+        <% allTeams.teams.forEach(team => { %>
+        <option value="<%- team.id %>"><%- team.name %></option>
+        <% }) %>
+    </select>
+</div>
+```
+
+Door de `forEach` kunnen we een speler makkelijk aan een team toevoegen. 
+
 ## Player fact
 
+Dit formulier kan worden ingevuld via een `playerID`. Bij een speler kunnen `Facts` of feiten worden toegevoegd. Een feit is gekoppeld aan een `Question` of vraag.
+
+```html
+<form class="add-team-form" action="/factform" method="post" name="addPlayerFactForm">
+    <div class="form-content">
+        <div class="form-group">
+            <label for="question">Question</label>
+            <select name="question" id="question">
+                <% questions.forEach(question => { %>
+                    <option value="<%- question.id %>"><%- question.title %></option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="answer">Answer</label>
+            <input type="text" name="answer" id="answer" value="">
+        </div>
+
+        <input type="text" name="reference" value="<%- playerID %>" hidden>
+    </div>
+    <input class="form-submit" type="submit" value="Add Fact">
+</form>
+```
+
+In de form staat een `forEach` om alle `Questions` uit de database te halen. Deze worden gestopt in een `<option>` zodat er keuze is om een van de questions te selecteren.
+
 ## Question
+
+De laatste en simpelste form bestaat uit twee velden. Hier wordt een nieuwe question aangemaakt die aan spelers gekoppeld kunnen worden. In eerste instantie was het idee dat een Question aan een speler of een team gekoppeld kon worden. Maar wegens database complicaties was dat niet mogelijk voor dit tijdsbestek.
 
 # Socket IO
 Binnen dit project hebben wij gebruik gemaakt van SocketIO om een realtime webapp te maken voor UltiTV. We zijn begonnen met het opzetten van een verbinding. 

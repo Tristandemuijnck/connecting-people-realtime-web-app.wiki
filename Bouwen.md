@@ -39,7 +39,33 @@ Daarnaast hebben we de mappenstructuur opgezet met daarin:
 
 # Styleguide
 
+Vorige sprint waren we er niet aan toe gekomen om een living styleguide te maken voor onze wedstrijd. Deze sprint hebben aan de hand van onze ontwerpen in Figma een styleguide gemaakt. In Figma hebben een kleurgebruik afgesproken voor de website. Daarnaast hebben we de custom properties gebruikt om deze kleuren weer te kunnen geven op de website.
+
+De volgende fonts en kleuren hebben wij gebruikt voor onze website. Deze staan in de styleguide beschreven.
+
+![](@attachment/Clipboard_2023-06-01-21-23-34.png) ![](@attachment/Clipboard_2023-06-01-21-23-39.png)
+
+Uiteindelijk hebben we een simpel ontwerp gemaakt voor het weergeven van ons kleurgebruik, lettertypes & iconen.
+
+Link naar styleguide - https://ultitv-realtime-webapp.adaptable.app/styleguide
+
+
+
+![](@attachment/Clipboard_2023-06-01-21-24-39.png)
+
 # Sidemenu navigation
+
+Natuurlijk is het handig om een navigatie menu te hebben in je website. Voor deze website was het belangrijk dat menu compact maar bruikbaar blijft. Er is erg veel data wat ten alle tijde zichtbaar moet blijven om de experience van het verslaggeven te verbeteren.
+
+Om dit probleem op te lossen is er een ontwerp gemaakt voor een dicht- en opengeklapt navigatie menu. Hierbij hebben we gebruik gemaakt van icoontjes om in een dichtgeklapt menu nog steeds de navigatie opties te kunnen visualiseren.
+
+Voor de icoontjes hebben we svg's gebruikt. 
+<img width="300" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/0f038741-3b6d-4b02-87f9-455234a8521f">
+
+
+Snelkoppeling naar de destbetreffende schets: 
+https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/wiki/Ontwerpen/_edit#navigatie-menu
+
 
 # Commentate view
 De volgende onderdelen zijn aangepast/toegevoegd op de commentate view page.

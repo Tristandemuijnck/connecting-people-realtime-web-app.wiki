@@ -67,8 +67,11 @@ De volgende onderdelen zijn aangepast/toegevoegd op de commentate view page.
 
 ## Player statistics
 
+## Player legend
+
 ## Player facts
 
+## Scoreboard
 
 ## Score point input
 

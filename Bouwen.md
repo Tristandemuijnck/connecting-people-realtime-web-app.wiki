@@ -45,6 +45,54 @@ Daarnaast hebben we de mappenstructuur opgezet met daarin:
 De volgende onderdelen zijn aangepast/toegevoegd op de commentate view page.
 
 ## Heading
+Bovenaan de commentate view komt een heading te staan met scrollende tekst. Deze tekst bevat info over de game die op dat moment wordt gespeeld. Denk hierbij aan het veld waar op wordt gespeeld, de divisie, game status en broadcaster. 
+
+Hier gebruiken we de volgende html code voor. 
+
+```html
+<section class="header component">
+    <img src="/assets/logo.svg" alt="Commentary source logo" class="logo-sm">
+    <div class="scroll-text-container">
+        <div class="scroll-text">
+            <span><%- gameData.games[0].field %> -</span>
+            <span><%- gameData.games[0].broadcaster %> -</span>
+            <span><%- gameData.games[0].division %> -</span>
+            <span><%- gameData.games[0].gameStatus %> -</span>
+        </div>
+
+        <div class="scroll-text">
+            <span><%- gameData.games[0].field %> -</span>
+            <span><%- gameData.games[0].broadcaster %> -</span>
+            <span><%- gameData.games[0].division %> -</span>
+            <span><%- gameData.games[0].gameStatus %> -</span>
+        </div>
+
+        <div class="scroll-text">
+            <span><%- gameData.games[0].field %> -</span>
+            <span><%- gameData.games[0].broadcaster %> -</span>
+            <span><%- gameData.games[0].division %> -</span>
+            <span><%- gameData.games[0].gameStatus %> -</span>
+        </div>
+    </div>
+    <p class="live-icon">Live</p>
+</section>
+```
+Vervolgens maken we in css gebruik van een animatie om de tekst oneindig te laten scrollen. Het is van belang om 3 keer dezelfde html te gebruiken, omdat de tekst anders niet genoeg tijd heeft om weer rechts aan te sluiten. 
+
+```css
+.scroll-text{
+    animation: scrollText 10s linear infinite;
+}
+
+@keyframes scrollText{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
+```
 
 ## Gamescore & Team info
 

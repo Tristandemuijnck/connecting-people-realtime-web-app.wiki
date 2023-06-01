@@ -31,9 +31,6 @@ Nog even de feedback van vorige sprint hieronder:
 - Bold digits
 - Commentary source logo
 
-Deze sprint hebben we gewerkt aan de volgende punten:
-*
-*
 
 # Lighthouse
 <img src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/966fc203-bee5-46df-8df7-c67bcfc85553" width="600">

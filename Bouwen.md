@@ -51,3 +51,43 @@ Daarnaast hebben we de mappenstructuur opgezet met daarin:
 * **Public** folder voor _assets_, _fonts_, _scripts_ & _styles_.
 * **Views** folder voor alles wat te maken heeft met pages. Denk hierbij aan een _modules folder_, _partials folder_ en een _index.ejs_ file.
 * **.gitignore** file om ervoor te zorgen dat de een aantal files en folders niet mee worden gestuurd met een commit, zoals de _node_modules_ folder.
+
+# Styleguide
+
+# Sidemenu navigation
+
+# Commentate view
+De volgende onderdelen zijn aangepast/toegevoegd op de commentate view page.
+
+## Heading
+
+## Gamescore & Team info
+
+## Player list
+
+## Player statistics
+
+## Player facts
+
+
+## Score point input
+
+## Component navigation
+
+# Schedule
+
+# Teams
+
+## Players
+
+## Player details
+
+# Forms
+
+## Team
+
+## Player
+
+## Player fact
+
+## Question

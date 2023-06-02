@@ -45,6 +45,8 @@ We hebben de taken in het projectboard gesorteerd op prioriteit, taken met de ho
 
 <img width="600" alt="image" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/bfaad420-c1a7-45a0-b40f-216dcad9091b">
 
+
+We zijn met meerdere project board views te werk gegaan. Zo konden wij met de planning view duidelijk zien wanneer we deadlines voor onszelf hadden opgesteld. Op deze manier kunnen we een bepaalde tijd inplannen voor een taak.
 <img width="600" src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/f22caa5f-5ef5-46e0-a656-0710e14757df">
 
 

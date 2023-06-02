@@ -14,7 +14,6 @@ Naast een leuke sportdag hebben we tijdens het testen natuurlijk resultaat en ve
 
 
 
-
 ## Review met Milan van UltiTV
 
 Woensdag 31 mei was de oplevering van onze website en met iedereen die aan dit project heeft gezeten hebben we mooie websites geleverd. Helaas was Tom S. er niet bij dus hadden we feedback uit gebruiker's perspectief kunnen ontvangen. Toch heeft Milan er nuttige feedback kunen geven waar we zeker iets aan hebben voor volgend jaar!
@@ -32,10 +31,12 @@ Nog even de feedback van vorige sprint hieronder:
 - Commentary source logo
 
 Vervolgens hebben we de volgende feedback gekregen deze sprint:
--
--
--
--
+- Class icons omdraaien
+- JerseyNumber toevoegen aan het scoreboard
+- Score en logo compacter maken
+- 29 rows van het scoreboard moeten zichtbaar kunnen zijn. 
+- Score input formulier verplaatsen naar een andere view.
+- Teamnamen + Logo verplaatsen naar de speler lijsten aan de zijkant voor meer ruimte in het midden.
 
 # Lighthouse
 <img src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/966fc203-bee5-46df-8df7-c67bcfc85553" width="600">

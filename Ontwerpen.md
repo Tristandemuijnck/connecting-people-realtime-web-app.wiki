@@ -42,3 +42,8 @@ We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We h
 
 
 
+# Pubsub visualisatie - Siem
+![pubsub](https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/64197688/c431d453-86fd-40f7-80de-6fdd1e08becc)
+
+
+

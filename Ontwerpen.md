@@ -43,6 +43,8 @@ We hebben hier een aantal aanpassingen gedaan voor de algemene uitstraling. We h
 
 
 # Pubsub visualisatie - Siem
+
+Bij het maken van mijn pubsub heb ik nagedacht over hoe ik kon dit kon visualiseren. Ik heb als onderwerp mijn motorrijles gebruikt. Waar om het gaat is dat we communiceren met behulp van walky-talkies. Leerlingen kunnen opt-innen op channel 5 van de walky en dan zijn ze gesubscribed. Na de les kunnen ze de walky uitzetten en un-subscriben.
 ![pubsub](https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/64197688/c431d453-86fd-40f7-80de-6fdd1e08becc)
 
 

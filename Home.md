@@ -1,4 +1,4 @@
-Welcome to the connecting-people-realtime-web-app wiki!
+Wiki van realtime web app - UltiTV
 
 In deze sprint komende de volgende Definitions of Done aan bod:
 

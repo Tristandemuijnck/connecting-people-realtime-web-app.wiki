@@ -4,6 +4,10 @@
 
 Dinsdag 30 mei was FDND Sportdag, hier gingen wij leren om Ultimate Frisbee te spelen. Daarbij was het ook de beste manier om onze website te testen. Voor het testen waren er een paar belangrijke dingen nodig. Een realtime functionaliteit en natuurlijk het dashboard om alle interessante informatie te kunnen verslaggeven. Zelf hebben waren we niet bezig met verslaggeven, maar wel met het testen van punten scoren op de website. Met behulp van Socket.io hebben we dit een beetje kunnen enhancen en zo ervoor gezorgd dat scorer en verslaggever realtime met elkaar kunnen focussen op de wedstrijd.
 
+Voor deze test hebben wij ook de avond ervoor een QR code ingebouwd om nieuwe spelers hun eigen informatie in te laten vullen.
+
+via deze [URL](https://ultitv-realtime-webapp.adaptable.app/qr) konden wij de gebruiker de QR code laten scannen of mocht je zelf door willen naar het formulier hoef alleen simpelweg op de QR te klikken om doorverwezen te worden.
+
 <img src="https://github.com/Tristandemuijnck/connecting-people-realtime-web-app/assets/43402897/a5d50be1-b5ab-49bc-ab3e-e5c3ed1aafa8" height="600">
 
 
